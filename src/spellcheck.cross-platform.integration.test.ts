@@ -35,12 +35,13 @@ const EXPECTED_CREATED_PATH = `${SOURCE_FOLDER}/${LINK_TEXT}.md`;
 /*
  * Under the transport's ~30s per-closure cap, not at it.
  * Sized by the whole closure's worst case, which is the helper's own budget times its CALL COUNT:
- * `readSpellcheckAttribute` holds four waits and is called twice, once per spellcheck direction,
- * so the single transport call declares 8x this number and at 8_000 apiece that was 64s.
+ * `readSpellcheckAttribute` holds three waits and is called twice, once per spellcheck direction,
+ * so the single transport call declares 6x this number and at 8_000 apiece that was 48s.
  * The eval is killed at the cap first and reported as a bare transport timeout.
  * That names the harness rather than the wait that overran.
- * Every wait here is a view activating or a modal opening or closing, which lands in well under a second.
- * 8 x 3_000 = 24s, which leaves the rest of the cap for the non-waiting work of driving the flow twice.
+ * Every wait here is a view activating or a modal opening, which lands in well under a second.
+ * 6 x 3_000 = 18s, lower than the 24s the same waits get straight-line in `new-note-location`:
+ * this closure drives the whole flow twice, so the non-waiting work under the cap is doubled too.
  * The constant feeds nothing but the closure's own input, so the smaller budget reaches no Node-side wait.
  */
 const WAIT_TIMEOUT_IN_MILLISECONDS = 3000;
@@ -76,6 +77,18 @@ describe('spell checking the folder picker box', () => {
         waitTimeoutInMilliseconds
       }) {
         const originalSpellcheck = app.vault.getConfig('spellcheck');
+
+        /*
+         * `setConfig` saves to disk after a delay, and the file watcher then requests a config reload, also delayed.
+         * Obsidian skips a reload of its own save by the time it records once the whole save is done.
+         * On a slow Android device the reload is let through before that, reads the first run's value, and undoes
+         * the second run's `setConfig`. So reloads are held off until the test is done.
+         */
+        const { vault } = app;
+        const originalReloadConfig = vault.reloadConfig.bind(vault);
+        vault.reloadConfig = (): void => {
+          // Held off, see above.
+        };
 
         async function cleanup(): Promise<void> {
           for (const path of [expectedCreatedPath, sourcePath, sourceFolder]) {
@@ -155,14 +168,6 @@ describe('spell checking the folder picker box', () => {
             // Already reported by the waits above.
           });
 
-          // On mobile the picker leaves the DOM only after its closing animation, which can outlive the promise.
-          // Without this wait the next run can read the box of the picker this run opened.
-          await waitUntil({
-            message: 'folder picker did not close',
-            predicate: () => document.querySelector('.prompt-input') === null,
-            timeoutInMilliseconds: waitTimeoutInMilliseconds
-          });
-
           return spellcheckAttribute;
         }
 
@@ -183,6 +188,7 @@ describe('spell checking the folder picker box', () => {
 
           return { reason: '', whenDisabled, whenEnabled };
         } finally {
+          vault.reloadConfig = originalReloadConfig;
           app.vault.setConfig('spellcheck', originalSpellcheck);
           await cleanup();
         }

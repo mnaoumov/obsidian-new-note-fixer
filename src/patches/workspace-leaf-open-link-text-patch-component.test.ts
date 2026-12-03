@@ -55,11 +55,11 @@ const hoisted = vi.hoisted(() => ({
 }));
 
 vi.mock('obsidian', async (importOriginal) => ({
-  ...await importOriginal<typeof import('obsidian')>()
+  ...(await importOriginal<typeof import('obsidian')>())
 }));
 
 vi.mock('@mnaoumov/obsidian-lib/link', async (importOriginal) => ({
-  ...await importOriginal<typeof import('@mnaoumov/obsidian-lib/link')>(),
+  ...(await importOriginal<typeof import('@mnaoumov/obsidian-lib/link')>()),
   editReferences: hoisted.mockEditLinks,
   generateMarkdownLink: hoisted.mockGenerateMarkdownLink
 }));

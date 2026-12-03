@@ -73,7 +73,7 @@ interface FolderSelectorModalTestable {
 }
 
 vi.mock('obsidian', async (importOriginal) => ({
-  ...await importOriginal<typeof import('obsidian')>(),
+  ...(await importOriginal<typeof import('obsidian')>()),
   // eslint-disable-next-line @typescript-eslint/explicit-function-return-type -- mock factory return type is inferred.
   prepareFuzzySearch: () => mockSearchFunction,
   // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- mock factory delegates to hoisted fn.
@@ -81,7 +81,7 @@ vi.mock('obsidian', async (importOriginal) => ({
 }));
 
 vi.mock('@mnaoumov/typescript-lib/async', async (importOriginal) => ({
-  ...await importOriginal<typeof import('@mnaoumov/typescript-lib/async')>(),
+  ...(await importOriginal<typeof import('@mnaoumov/typescript-lib/async')>()),
   /*
    * Sanctioned borderline exception: stub the fire-and-forget helper so the async
    * create-folder flow becomes awaitable / synchronously drivable in tests.

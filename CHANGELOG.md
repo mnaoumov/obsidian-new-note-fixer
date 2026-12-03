@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2.6.0
+
+This release has 1 new feature and 6 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- show recent folders at the top of the folder picker, adapted from Create In Chosen Folder
+
+### Documentation
+
+- **readme:** add the missing comma to the Debugging section
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- **readme:** refresh the See also comparison of similar plugins
+- **readme:** use the plugin badge line with Obsidian downloads and minimum version
+- **changelog:** write the 2.0.0 entry for readers and correct the 2.0.6 count
+
 ## 2.5.1
 
 This release has 1 fix and 3 documentation changes. 2 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

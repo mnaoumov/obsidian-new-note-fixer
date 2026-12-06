@@ -90,7 +90,7 @@ vi.mock('@mnaoumov/typescript-lib/async', async (importOriginal) => ({
   invokeAsyncSafely: (...$arguments: unknown[]): void => mockInvokeAsyncSafely(...$arguments)
 }));
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { selectFolder } from './folder-selector.ts';
 
 const fuzzySuggestModalPrototype = castTo<FolderSelectorModalTestable>(FuzzySuggestModal.prototype);

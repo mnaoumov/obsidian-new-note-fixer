@@ -67,7 +67,7 @@ describe('spell checking the folder picker box', () => {
         app,
         askMode,
         expectedCreatedPath,
-        lib: { waitUntil },
+        lib: { waitUntil, withVaultConfig },
         linkText,
         obsidianModule,
         pluginId,
@@ -76,20 +76,6 @@ describe('spell checking the folder picker box', () => {
         sourcePath,
         waitTimeoutInMilliseconds
       }) {
-        const originalSpellcheck = app.vault.getConfig('spellcheck');
-
-        /*
-         * `setConfig` saves to disk after a delay, and the file watcher then requests a config reload, also delayed.
-         * Obsidian skips a reload of its own save by the time it records once the whole save is done.
-         * On a slow Android device the reload is let through before that, reads the first run's value, and undoes
-         * the second run's `setConfig`. So reloads are held off until the test is done.
-         */
-        const { vault } = app;
-        const originalReloadConfig = vault.reloadConfig.bind(vault);
-        vault.reloadConfig = (): void => {
-          // Held off, see above.
-        };
-
         async function cleanup(): Promise<void> {
           for (const path of [expectedCreatedPath, sourcePath, sourceFolder]) {
             const existing = app.vault.getAbstractFileByPath(path);
@@ -121,15 +107,31 @@ describe('spell checking the folder picker box', () => {
         }
 
         /**
-         * Drives the whole flow once and reports what the picker's box carried.
+         * Drives the whole flow once with `Editor > Spellcheck` set as given, and reports what the picker's box
+         * carried.
+         *
+         * The setting goes through the harness's `withVaultConfig`, never a bare `setConfig`. A `setConfig`
+         * save lands on disk a moment later and the file watcher then queues a config reload; on a slow
+         * Android device that reload reads the value saved first and undoes the second run's setting. The
+         * override holds config reloads off while the flow runs, then saves the vault's own value back.
          *
          * @param isSpellcheckEnabled - What `Editor > Spellcheck` is set to for this run.
          * @returns The `spellcheck` attribute on the picker's input.
          */
         async function readSpellcheckAttribute(isSpellcheckEnabled: boolean): Promise<null | string> {
           await cleanup();
-          app.vault.setConfig('spellcheck', isSpellcheckEnabled);
+          return withVaultConfig({
+            callback: driveFlow,
+            values: { spellcheck: isSpellcheckEnabled }
+          });
+        }
 
+        /**
+         * Follows a link to a non-existing note, answers the confirm, and reads the folder picker's box.
+         *
+         * @returns The `spellcheck` attribute on the picker's input.
+         */
+        async function driveFlow(): Promise<null | string> {
           await app.vault.createFolder(sourceFolder);
           const sourceFile = await app.vault.create(sourcePath, sourceContent);
 
@@ -188,8 +190,6 @@ describe('spell checking the folder picker box', () => {
 
           return { reason: '', whenDisabled, whenEnabled };
         } finally {
-          vault.reloadConfig = originalReloadConfig;
-          app.vault.setConfig('spellcheck', originalSpellcheck);
           await cleanup();
         }
       },

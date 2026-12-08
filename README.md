@@ -2,50 +2,71 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-new-note-fixer)](https://github.com/mnaoumov/obsidian-new-note-fixer/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27new-note-fixer%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/new-note-fixer) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-new-note-fixer?label=Obsidian)](https://github.com/mnaoumov/obsidian-new-note-fixer/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-new-note-fixer)
 
-Clicking a link to a note that does not exist yet creates it — and where it lands depends on which *shape* the link has, in ways [Obsidian](https://obsidian.md/) never explains:
-
-- `[[non-existing-note]]` respects `Settings → Files and links → Default location for new notes`.
-- `[[folder/non-existing-note]]` ignores that setting entirely and creates the note at the **vault root**, under `folder/`.
-- `[[../folder/non-existing-note]]` creates a file **outside the vault**, does not open it, and on the second click reports the misleading error `Folder already exists`.
-
-This plugin makes the first two obey the setting you configured, so where a new note appears no longer depends on how the link that created it happened to be written. A link that starts with `./` or `../` names its folder relative to the note it is in, so the plugin creates the note there — the same place Obsidian would look for it once it exists — and refuses one that would leave the vault.
+Creates the note behind a link to a missing note where your settings say it belongs, whatever shape the link has.
 
 <!-- markdownlint-disable MD033 -->
 
-<a href="https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Without the plugin: a new note lands at the vault root" width="600"></a>
-
-<details>
-<summary>More screenshots</summary>
-
-<div>
-<a href="https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="With it: your default location for new notes is honored" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Without the plugin: a new note lands at the vault root" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="With it: your default location for new notes is honored" width="270"></a>
-</div>
-
-</details>
+<a href="https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/images/films/new-note-location.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-new-note-fixer/HEAD/images/films/new-note-location.png"><img src="images/films/new-note-location.gif" alt="With new notes going to Inbox, following [[meetings/First review]] creates Inbox/meetings/First review instead of a note at the vault root, and following [[./notes/Agenda]] creates the note beside the linking note" width="600"></picture></a>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+- A link with a folder in it, such as `[[folder/note]]`, stops ignoring your default location for new notes.
+- A relative link (`./` or `../`) creates the note beside the note it is in, creating any missing folder on the way.
+- A relative link that climbs out of the vault no longer writes a file outside it.
+- An optional folder picker asks where each new note goes, with your recent folders at the top.
 
-**The documentation is a demo vault.** Every case has a note that explains what Obsidian does, what the plugin does instead, and a link you can click to watch it happen.
+## Quick start
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/new-note-fixer) and enable it.
+2. Set **Settings → Files and links → Default location for new notes** to the folder you want, if you have not already.
+3. Click a link to a note that does not exist yet, such as `[[Projects/Fresh idea]]`: the note is created under your default location, not at the vault root.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+The documentation is an interactive demo vault, with a link to click for every case. You can open it by:
 
-1. Running the `New Note Fixer: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `new-note-fixer-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-new-note-fixer/releases). It unzips into a single `new-note-fixer-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+1. [Browsing it online](https://mnaoumov.dev/obsidian-new-note-fixer/), with nothing installed.
+2. Running the `New Note Fixer: Open demo vault` command, on desktop.
+3. Downloading `new-note-fixer-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-new-note-fixer/releases).
 
-## What it does
+## Feature tour
 
-- **A link with a folder in it** stops ignoring your default-location setting. [01 Subfolder link fix](<./demo-vault/01 Subfolder link fix.md>)
-- **A relative link** (`./` or `../`) creates the note relative to the linking note's folder, creating any missing folder on the way. One that climbs out of the vault stops creating files outside it, and stops the `Folder already exists` message that follows. [02 Relative link fix](<./demo-vault/02 Relative link fix.md>)
-- **`Same folder as current file`** keeps working the way you would expect for every link shape. [03 Current note folder](<./demo-vault/03 Current note folder.md>)
-- **Recent folders** head the folder picker, so a folder you keep filing new notes into is picked without typing its name. [04 Settings](<./demo-vault/04 Settings.md>)
-- **Every setting**, by the key it is stored under. [04 Settings](<./demo-vault/04 Settings.md>)
+### Links with a folder
+
+Obsidian creates the note behind a bare `[[note]]` in your **Default location for new notes**, but a link with a folder in it, such as `[[folder/note]]`, ignores that setting and creates the note at the vault root, under `folder/`. This plugin makes both shapes obey the same setting, so where a new note appears no longer depends on how the link was written.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="With it: your default location for new notes is honored" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Subfolder link fix](https://mnaoumov.dev/obsidian-new-note-fixer/guides/subfolder-link-fix/)
+
+### Relative links
+
+A link that starts with `./` or `../` names its folder relative to the note it is in, so the plugin creates the note there, the same place Obsidian looks for it once it exists. Obsidian itself creates a `[[../folder/note]]` target outside the vault, does not open it, and on the second click reports `Folder already exists`. In its default mode, the plugin refuses such a link with the notice `Wrong relative path` instead.
+
+More: [Relative link fix](https://mnaoumov.dev/obsidian-new-note-fixer/guides/relative-link-fix/)
+
+### Same folder as current file
+
+With **Default location for new notes** set to **Same folder as current file**, every link shape creates its note relative to the note the link is in.
+
+More: [Current note folder](https://mnaoumov.dev/obsidian-new-note-fixer/guides/current-note-folder/)
+
+### Choosing the folder
+
+The **New note location** setting can ask for the folder of each new note instead, or first offer the current note's folder. The picker lists your recent folders at the top, and can create a new folder from what you type.
+
+More: [Settings](https://mnaoumov.dev/obsidian-new-note-fixer/guides/settings/)
+
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-new-note-fixer/): the demo vault as a website, one guide per case.
+- [Settings](https://mnaoumov.dev/obsidian-new-note-fixer/guides/settings/): every setting, by the key it is stored under.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `new-note-fixer`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-new-note-fixer/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-new-note-fixer/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-new-note-fixer).
 
 ## See also
 
@@ -62,32 +83,6 @@ A copy of the vault ships with every release. You can access it via any of the f
 | [`Unresolved Link Helper`](https://community.obsidian.md/plugins/unresolved-link-helper) | Dialog on a followed missing link for the note title and folder; adds the link text as an alias; rewrites the source link to the chosen title | Same creation trigger; keeps the linked name; honors folder and relative paths written in the link; folder prompt optional |
 
 Last searched for similar plugins on 2026-11-21.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/new-note-fixer).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-new-note-fixer).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `new-note-fixer`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 

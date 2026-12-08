@@ -48,3 +48,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 ## The documentation site is the demo vault
 
 `https://mnaoumov.dev/obsidian-new-note-fixer/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`01 Subfolder link fix.md` is `guides/subfolder-link-fix/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
+
+## The README's demo film
+
+The README's hero is the `new-note-location` film: `src/captures/new-note-location.desktop-capture.integration.test.ts` follows a folder link and a relative link to missing notes in a scratch vault, writes PNG frames into the gitignored `demo-films/`, and `npm run capture:films` (`scripts/capture-films.ts`) runs that suite in the `capture-films:desktop` `vitest` project, then `encode-demo-films` turns it into the GIF, MP4 and poster in `images/films/`. The film's last frame must match its first, since `--loop=fail` refuses a film that does not loop. The desktop store screenshots live in a separate `capture-screenshots:desktop` project, so refreshing one never re-records the other.

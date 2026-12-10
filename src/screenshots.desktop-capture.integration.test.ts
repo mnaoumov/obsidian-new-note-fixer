@@ -71,7 +71,7 @@ beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
 
   await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, newNoteFolder, sourceNotePath }) {
+    async callback({ app, lib: { useVaultConfig, waitUntil }, newNoteFolder, sourceNotePath }) {
       /*
        * Under the transport's ~30s per-closure cap, not at it. At 30_000 this ceiling was unreachable: the
        * whole eval is killed at the cap first, and reported as a bare transport timeout naming the harness
@@ -87,9 +87,11 @@ beforeAll(async () => {
         timeoutInMilliseconds: SETTLE_TIMEOUT_IN_MILLISECONDS
       });
 
-      // The setting the whole plugin is about: put new notes in this folder.
-      app.vault.setConfig('newFileLocation', 'folder');
-      app.vault.setConfig('newFileFolderPath', newNoteFolder);
+      /*
+       * The setting the whole plugin is about: put new notes in this folder. Set through the harness rather than
+       * `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the shots.
+       */
+      await useVaultConfig({ values: { newFileFolderPath: newNoteFolder, newFileLocation: 'folder' } });
 
       // The file explorer IS the subject here, so it stays open.
       app.workspace.leftSplit.expand();

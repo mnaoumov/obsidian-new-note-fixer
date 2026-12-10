@@ -20,6 +20,7 @@ export class Plugin extends PluginBase {
     this.pluginSettingsComponent = pluginSettingsComponent;
     this.addChild(
       new PluginSettingsTabComponent({
+        gitHubRepo: 'mnaoumov/obsidian-new-note-fixer',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,

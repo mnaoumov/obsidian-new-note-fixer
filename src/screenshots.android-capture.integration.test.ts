@@ -72,7 +72,7 @@ beforeAll(async () => {
   await vault.syncToDevice();
 
   await evalInObsidian({
-    async callback({ app, fontSizeInPixels, lib: { waitUntil }, newNoteFolder, sourceNotePath }) {
+    async callback({ app, fontSizeInPixels, lib: { useVaultConfig, waitUntil }, newNoteFolder, sourceNotePath }) {
       // A closure runs inside ONE Appium execute/sync call, which WebDriver caps
       // around 30s, so every wait in here stays comfortably under it.
       const SETTLE_TIMEOUT_IN_MILLISECONDS = 15_000;
@@ -86,11 +86,13 @@ beforeAll(async () => {
         timeoutInMilliseconds: SETTLE_TIMEOUT_IN_MILLISECONDS
       });
 
-      // The setting the whole plugin is about: put new notes in this folder.
-      app.vault.setConfig('newFileLocation', 'folder');
-      app.vault.setConfig('newFileFolderPath', newNoteFolder);
-
-      app.vault.setConfig('baseFontSize', fontSizeInPixels);
+      /*
+       * The setting the whole plugin is about: put new notes in this folder. Set through the harness rather than
+       * `vault.setConfig`, so a late `vault.reloadConfig` on a slow device cannot undo it before the shots.
+       */
+      await useVaultConfig({
+        values: { baseFontSize: fontSizeInPixels, newFileFolderPath: newNoteFolder, newFileLocation: 'folder' }
+      });
       app.updateFontSize();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);

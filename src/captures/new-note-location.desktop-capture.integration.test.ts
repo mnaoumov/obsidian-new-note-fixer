@@ -120,19 +120,19 @@ beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
 
   await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, newNoteFolder, sourceNotePath }): Promise<void> {
+    async callback({ app, lib: { useVaultConfig, waitUntil }, newNoteFolder, sourceNotePath }): Promise<void> {
       await waitUntil({
         message: 'the staged notes to appear in the vault',
         predicate: () => Boolean(app.vault.getFileByPath(sourceNotePath)),
         timeoutInMilliseconds: 20_000
       });
 
-      // The setting the whole plugin is about: put new notes in this folder.
-      app.vault.setConfig('newFileLocation', 'folder');
-      app.vault.setConfig('newFileFolderPath', newNoteFolder);
-
-      // Each note opens with its own `# H1`, so the inline title doubles it.
-      app.vault.setConfig('showInlineTitle', false);
+      /*
+       * The setting the whole plugin is about: put new notes in this folder. Each note opens with its own `# H1`, so
+       * the inline title doubles it. Set through the harness rather than `vault.setConfig`, so a late
+       * `vault.reloadConfig` cannot undo it before the frames.
+       */
+      await useVaultConfig({ values: { newFileFolderPath: newNoteFolder, newFileLocation: 'folder', showInlineTitle: false } });
       app.updateInlineTitleDisplay();
 
       // The file explorer IS the subject, so it stays open; an empty right dock would only take room from the note.

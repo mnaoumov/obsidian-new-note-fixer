@@ -50,6 +50,13 @@
       "why": "TypeScript 7 (tsgo) breaks this toolchain: @typescript-eslint's parser crashes on the native API, so type-aware ESLint cannot run on 7. @typescript-eslint peer-requires the range below, so 6.x is the last usable major. Hold until @mnaoumov/typescript-dev-toolkit migrates.",
       "check": "node -e \"process.stdout.write(require('typescript-eslint/package.json').peerDependencies.typescript)\"",
       "expect": ">=4.8.4 <6.1.0"
+    },
+    "obsidian-integration-testing": {
+      "section": "devDependencies",
+      "why": "Held on 18: obsidian-integration-testing 19.0.0 is out, but @mnaoumov/obsidian-dev-toolkit (15.2.0) declares the optional peer obsidian-integration-testing ^17.8.0 || ^18.0.0, so a caret range floats to 19 and npm refuses to resolve the tree (a peer conflict). 18.4.0 is the newest 18.x.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['obsidian-integration-testing'])\"",
+      "expect": "^17.8.0 || ^18.0.0",
+      "manualCheck": "When the toolkit peer range admits ^19, put back a caret range (^19.0.0), delete this entry, and re-run the integration tests."
     }
   }
 }

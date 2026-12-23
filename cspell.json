@@ -11,6 +11,7 @@
   "words": [
     "Chabot",
     "Dataview",
+    "domutils",
     "dprint",
     "edgedriver",
     "esbuild",
@@ -37,6 +38,9 @@
     "wdio",
     "wikilink",
     "wikilinks"
+  ],
+  "ignoreRegExpList": [
+    "/GHSA(-[0-9a-z]{4}){3}/g"
   ],
   "ignoreWords": [],
   "import": [],

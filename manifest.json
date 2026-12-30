@@ -1,11 +1,11 @@
 {
   "id": "new-note-fixer",
   "name": "New Note Fixer",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Creates the note behind a link to a missing note where your settings say it belongs, whatever shape the link has.",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
   "isDesktopOnly": false,
   "fundingUrl": "https://www.buymeacoffee.com/mnaoumov",
-  "minAppVersion": "1.15.1"
+  "minAppVersion": "1.16.2"
 }

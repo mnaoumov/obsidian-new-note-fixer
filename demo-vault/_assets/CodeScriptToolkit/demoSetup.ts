@@ -3,8 +3,6 @@ import type { App } from 'obsidian';
 import { configureCommunityPlugin } from '@mnaoumov/obsidian-lib/community-plugins';
 import { Notice } from 'obsidian';
 
-/* eslint-disable obsidian-dev-toolkit/no-raw-notice -- `showAutoHideNotice()` came with `@mnaoumov/obsidian-lib` 15.3.0, and the released `CodeScript Toolkit` (16.0.0) serves 15.1.0 to this file, so importing it would break every button. */
-
 const PLUGIN_ID = 'new-note-fixer';
 const DEMO_DEFAULT_FOLDER_PATH = 'Inbox';
 
@@ -65,5 +63,3 @@ export async function useInboxAsDefaultLocation(app: App): Promise<void> {
   app.vault.setConfig('newFileLocation', 'folder');
   new Notice(`New notes now default to ${DEMO_DEFAULT_FOLDER_PATH}/. Click the link below.`);
 }
-
-/* eslint-enable obsidian-dev-toolkit/no-raw-notice -- Pairs with the disable at the top. */

@@ -8,7 +8,7 @@ When you click a link to a non-existing note, Obsidian creates the note for you.
 
 First, point Obsidian's default location somewhere obvious, so the difference is visible:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Default new notes to an Inbox folder
 ---
@@ -27,7 +27,7 @@ Then:
 
 When you have seen it, put Obsidian's setting back:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Restore the default location to the vault root
 ---

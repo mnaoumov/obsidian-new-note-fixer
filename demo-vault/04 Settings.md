@@ -4,21 +4,21 @@ Open **Settings -> Community plugins -> `New Note Fixer`** to configure the plug
 
 Each mode has a button, so you can try one and come straight back. They apply live - the plugin's own settings component saves them, so there is no reload:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Mode - Default location
 ---
 await require('/demoSetup.ts').setNoteLocationMode(app, 'Default location');
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Mode - Prompt for folder
 ---
 await require('/demoSetup.ts').setNoteLocationMode(app, 'Prompt for folder');
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Mode - Ask for current note folder first
 ---

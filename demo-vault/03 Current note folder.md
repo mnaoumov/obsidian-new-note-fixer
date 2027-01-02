@@ -8,7 +8,7 @@ By default `New Note Fixer` places a new note under your **Default location for 
 
 First, switch the mode:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Ask for the current note's folder first
 ---
@@ -29,7 +29,7 @@ Then:
 
 Put the mode back when you are done:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Back to the default placement mode
 ---

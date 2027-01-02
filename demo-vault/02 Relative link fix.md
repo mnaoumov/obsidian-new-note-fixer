@@ -6,7 +6,7 @@ A link like `[[../folder/note]]` points *above* the folder of the current note. 
 
 The refusal belongs to the default **Default location** mode, so make sure that mode is on:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Use the Default location mode
 ---
@@ -19,7 +19,7 @@ Manual equivalent: set **New note location** to **Default location** in [04 Sett
 
 Then follow the link. This button follows it from this note through the same path a click takes:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Follow the out-of-vault link
 ---
